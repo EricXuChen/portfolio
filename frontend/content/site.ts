@@ -12,10 +12,13 @@ export const site = {
   description:
     "Eric Xu is a young watch collector and artist in Barcelona. His personal archive: mechanical watches, vintage watch trading, paintings and drawings.",
   lastUpdated: "2026-12-06",
-  /* Filled in automatically by Vercel at build time; localhost when running on this Mac. */
-  url: process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000",
+  /*
+   * The one official address of the site — every canonical link, the sitemap and the
+   * search-engine data point here. The old address (portfolio-three-swart-…vercel.app)
+   * redirects to it. If you ever buy your own domain, change this line and add the
+   * domain in Vercel → Settings → Domains. Localhost when running on this Mac.
+   */
+  url: process.env.SITE_URL ?? (process.env.VERCEL ? "https://eric-xu.vercel.app" : "http://localhost:3000"),
 };
 
 export const nav: { href: string; num: string; label: Bi }[] = [
