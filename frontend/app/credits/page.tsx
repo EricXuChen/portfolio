@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/content/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { T } from "@/components/T";
@@ -7,10 +8,11 @@ import PageMast from "@/components/PageMast";
 import { PAGE_SCENES } from "@/content/scenes";
 import Scene from "@/components/Scene";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Picture Credits",
-  description: "Sources and licences of the museum and public-domain images used on this site.",
-};
+  description: "Sources and licences of the museum and public-domain images used on Eric Xu's personal archive.",
+  path: "/credits",
+});
 
 export default function CreditsPage() {
   /* each credit with the picture it belongs to */

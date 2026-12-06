@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/content/seo";
 import Image from "next/image";
 import Link from "next/link";
 import DecorWatch from "@/components/DecorWatch";
@@ -48,11 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const found = locate(slug);
   if (!found) return {};
-  return {
-    title: found.ch.title.en,
-    description: found.ch.background.en,
-    alternates: { canonical: chapterHref(found.ch.id) },
-  };
+  return pageMeta({ title: found.ch.title.en, description: found.ch.background.en, path: chapterHref(found.ch.id), type: "article" });
 }
 
 export default async function ChapterPage({ params }: Props) {

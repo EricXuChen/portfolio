@@ -3,6 +3,8 @@ import Footer from "@/components/Footer";
 import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
 import { site } from "@/content/site";
+import { SITE_NAME, graph, personLd, seo, websiteLd } from "@/content/seo";
+import JsonLd from "@/components/JsonLd";
 import "./globals.css";
 import Interactions from "@/components/Interactions";
 import DreamLayer from "@/components/DreamLayer";
@@ -11,15 +13,36 @@ import RepeaterReadout from "@/components/RepeaterReadout";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: site.title,
-    template: `%s — ${site.mark} Personal Archive`,
+    default: seo.homeTitle,
+    template: `%s — ${site.name} · ${site.mark}`,
   },
-  description: site.description,
+  description: seo.homeDescription,
+  applicationName: SITE_NAME,
+  authors: [{ name: site.name, url: "/about" }],
+  creator: site.name,
+  publisher: site.name,
+  category: "Personal website — watches and art",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
   openGraph: {
-    title: site.title,
-    description: site.description,
+    title: seo.homeTitle,
+    description: seo.homeDescription,
     type: "website",
-    siteName: site.title,
+    siteName: SITE_NAME,
+    locale: "en_GB",
+    alternateLocale: ["zh_CN"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: seo.homeTitle,
+    description: seo.homeDescription,
+  },
+  verification: {
+    ...(seo.googleVerification ? { google: seo.googleVerification } : {}),
+    ...(seo.bingVerification ? { other: { "msvalidate.01": seo.bingVerification } } : {}),
   },
 };
 
@@ -43,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <JsonLd data={graph(websiteLd(), personLd())} />
         <a className="skip-link" href="#main">
           Skip to content
         </a>

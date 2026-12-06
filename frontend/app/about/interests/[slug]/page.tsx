@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/content/seo";
 import { notFound } from "next/navigation";
 import { GiantWord } from "@/components/Editorial";
 import PageMast from "@/components/PageMast";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const it = INTERESTS.find((i) => i.slug === slug);
   if (!it) return {};
   const card = about.interests[it.index];
-  return { title: card.title.en, description: card.text.en, alternates: { canonical: interestHref(slug) } };
+  return pageMeta({ title: card.title.en, description: card.text.en, path: interestHref(slug) });
 }
 
 export default async function InterestPage({ params }: Props) {

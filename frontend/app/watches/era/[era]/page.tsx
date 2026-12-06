@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/content/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { era } = await params;
   const e = ERAS.find((x) => x.slug === era);
   if (!e) return {};
-  return { title: `The collection · ${e.title.en}`, description: e.lede.en, alternates: { canonical: eraHref(era) } };
+  return pageMeta({ title: `The collection · ${e.title.en}`, description: e.lede.en, path: eraHref(era) });
 }
 
 export default async function EraPage({ params }: Props) {

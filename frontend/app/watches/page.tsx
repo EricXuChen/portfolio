@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { breadcrumbLd, collectionPageLd, graph, pageMeta } from "@/content/seo";
+import JsonLd from "@/components/JsonLd";
 import Image from "next/image";
 import Link from "next/link";
 import ViewSwitch from "@/components/ViewSwitch";
@@ -14,17 +16,29 @@ import { ERAS, eraHref } from "@/content/pages";
 import DreamRoom from "@/components/DreamRoom";
 import { REPEATER_HREF } from "@/content/repeater";
 
-export const metadata: Metadata = {
-  title: "The Collection",
+export const metadata: Metadata = pageMeta({
+  absoluteTitle: "Watch Collection — Eric Xu, Young Watch Collector in Barcelona",
   description:
-    "The personal watch collection of Eric Xu — an independent tourbillon, a Tudor in silver, a Cuervo y Sobrinos Prominente, a Raketa calendar, vintage Swiss pieces and a Danish pocket watch.",
-};
+    "The watch collection of Eric Xu, a young collector in Barcelona — an independent tourbillon, a Tudor in silver, a Cuervo y Sobrinos Prominente, a Raketa calendar, vintage Swiss pieces and a Danish pocket watch.",
+  path: "/watches",
+});
 
 export default function CollectionPage() {
   const watches = publicOnly(collection);
 
   return (
     <>
+      <JsonLd
+        data={graph(
+          collectionPageLd(
+            "/watches",
+            "The watch collection of Eric Xu",
+            "The mechanical watches owned and worn by Eric Xu, a young watch collector in Barcelona.",
+            watches.map((w) => ({ name: `${w.brand} ${w.model.en}`, path: pieceHref(w.id), image: w.image.src })),
+          ),
+          breadcrumbLd([{ name: "Watch collection", path: "/watches" }]),
+        )}
+      />
       <PageMast
         word="OBJECTS."
         scene={PAGE_SCENES.watches.mast}

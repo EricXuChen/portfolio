@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/content/seo";
 import Link from "next/link";
 import { ArchiveTag, Kicker, T } from "@/components/T";
 import Timeline from "@/components/Timeline";
@@ -13,11 +14,12 @@ import { PAGE_SCENES } from "@/content/scenes";
 import Interlude from "@/components/Interlude";
 import DreamRoom from "@/components/DreamRoom";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Life Experiences",
   description:
-    "A timeline of projects and turning points — vintage watch entrepreneurship, business systems, debate and MUN, and international education.",
-};
+    "Eric Xu's projects and turning points — a vintage watch business in Barcelona, business systems, debate and MUN, an essay prize and international education.",
+  path: "/experiences",
+});
 
 export default function ExperiencesPage() {
   return (

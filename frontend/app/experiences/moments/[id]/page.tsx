@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/content/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Edge, Hand } from "@/components/Editorial";
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const f = locate(id);
   if (!f) return {};
-  return { title: `${f.e.id} · ${f.e.title.en}`, description: f.e.points[0]?.en, alternates: { canonical: momentHref(f.e.id) } };
+  return pageMeta({ title: `${f.e.id} · ${f.e.title.en}`, description: f.e.points[0]?.en ?? "A moment from the life experiences of Eric Xu, Barcelona.", path: momentHref(f.e.id) });
 }
 
 const LAYOUTS = ["classic", "split", "overlap", "vertical", "frame", "centered", "split"] as const;

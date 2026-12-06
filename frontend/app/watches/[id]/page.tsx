@@ -9,6 +9,8 @@ import PieceKeys from "@/components/PieceKeys";
 import { T } from "@/components/T";
 import { blurFor } from "@/content/placeholders";
 import { site } from "@/content/site";
+import { breadcrumbLd, graph, watchPageLd } from "@/content/seo";
+import JsonLd from "@/components/JsonLd";
 import { publicOnly } from "@/content/types";
 import { collection, pieceHref, pieceSlug } from "@/content/watches";
 import Scene from "@/components/Scene";
@@ -81,6 +83,15 @@ export default async function PiecePage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={graph(
+          watchPageLd(w),
+          breadcrumbLd([
+            { name: "Watch collection", path: "/watches" },
+            { name: `${w.brand} ${w.model.en}`, path: pieceHref(w.id) },
+          ]),
+        )}
+      />
       <article className="wrap piece-page has-scene">
         <Scene use={WATCH_SCENES[w.id] ?? PAGE_SCENES.watch.page} eager className="scene-hero" />
         <div className="piece-figure velvet corners">

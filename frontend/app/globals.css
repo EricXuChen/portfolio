@@ -12085,3 +12085,34 @@ img[data-swing] {
 .mast:has(~ .rp-stage) .mast-title * {
   text-shadow: 0 0 22px rgba(28, 10, 13, 0.95), 0 0 8px rgba(28, 10, 13, 0.95), 0 0 2px #1c0a0d;
 }
+
+/* ================================================================== */
+/*  SEARCH — the line under the name that says who Eric is            */
+/* ================================================================== */
+.ed-cover-tagline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 22px;
+  font-family: var(--mono);
+  font-size: clamp(12px, 1vw, 14px);
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--champagne);
+}
+
+.ed-cover-tagline::before {
+  content: "";
+  flex: 0 0 34px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.ed-cover-tagline .l-zh {
+  font-family: var(--zh-serif);
+  letter-spacing: 0.12em;
+  text-transform: none;
+}

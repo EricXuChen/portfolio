@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/content/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GiantWord } from "@/components/Editorial";
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const k = PROJECT_PAGES.findIndex((p) => p.slug === slug);
   if (k < 0) return {};
-  return { title: trading.next[k].title.en, description: PROJECT_PAGES[k].note.en, alternates: { canonical: projectHref(slug) } };
+  return pageMeta({ title: trading.next[k].title.en, description: PROJECT_PAGES[k].note.en, path: projectHref(slug) });
 }
 
 const LAYOUTS = ["frame", "vertical", "overlap", "classic", "split"] as const;

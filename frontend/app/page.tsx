@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Rocaille, Stamp } from "@/components/Deco";
@@ -19,6 +20,15 @@ import { collection, pieceHref } from "@/content/watches";
 import Interlude from "@/components/Interlude";
 import DreamRoom from "@/components/DreamRoom";
 import RetroWindow from "@/components/RetroWindow";
+import JsonLd from "@/components/JsonLd";
+import { graph, pageMeta, profilePageLd, seo } from "@/content/seo";
+
+export const metadata: Metadata = pageMeta({
+  absoluteTitle: seo.homeTitle,
+  description: seo.homeDescription,
+  path: "/",
+  type: "profile",
+});
 
 /* Three pieces from the collection, each shown at a different scale. */
 const TEASER = [
@@ -41,6 +51,7 @@ export default function HomePage() {
 
   return (
     <>
+      <JsonLd data={graph(profilePageLd("/", seo.homeTitle, seo.homeDescription))} />
       {/* ---------------------------------------------------------- cover */}
       <section className="ed-cover has-scene has-ribbon" aria-label="Eric Xu">
         <Scene use={PAGE_SCENES.home.cover} eager />
@@ -62,6 +73,9 @@ export default function HomePage() {
 
         <div className="ed-cover-body wrap">
           <div className="ed-cover-text">
+            <h2 className="ed-cover-tagline">
+              <T v={seo.tagline} />
+            </h2>
             <p className="ed-hello">
               <T v={home.title} />
             </p>

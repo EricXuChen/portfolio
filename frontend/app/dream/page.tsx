@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/content/seo";
 import Link from "next/link";
 import DreamEye from "@/components/DreamEye";
 import DreamPlay from "@/components/DreamPlay";
@@ -7,11 +8,11 @@ import Pendulum from "@/components/Pendulum";
 import { T } from "@/components/T";
 import { DREAM_HREF, DREAM_ROOMS, dreamHref, dreamIntro } from "@/content/dream";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "The dream",
   description: dreamIntro.lede.en,
-  alternates: { canonical: DREAM_HREF },
-};
+  path: DREAM_HREF,
+});
 
 /* The way into the dream: a long burgundy hall with nine doors standing in the fog. */
 export default function DreamEntrance() {

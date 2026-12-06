@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/content/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { Figure } from "@/components/Figure";
@@ -8,12 +9,13 @@ import { statusLabel, trading } from "@/content/trading";
 import Scene from "@/components/Scene";
 import { PAGE_SCENES } from "@/content/scenes";
 
-export const metadata: Metadata = {
-  title: "Vintage Watch Trading — Case Study",
+export const metadata: Metadata = pageMeta({
+  title: "Vintage Watch Trading in Barcelona — Case Study",
   description:
     "Eric Xu's independent vintage watch business in Barcelona: sourcing, evaluation, photography and listing, sales and business management — 50+ completed sales.",
-  alternates: { canonical: `/experiences/${trading.slug}` },
-};
+  path: `/experiences/${trading.slug}`,
+  type: "article",
+});
 
 const roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 

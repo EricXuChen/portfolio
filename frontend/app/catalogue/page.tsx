@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/content/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { Fleuron } from "@/components/Deco";
@@ -12,10 +13,11 @@ import { catalogueRows } from "@/content/catalogue";
 import { letterHref } from "@/content/pages";
 import DreamRoom from "@/components/DreamRoom";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "The Catalogue",
   description: "Every entry in Eric Xu's personal archive on one page — watches, artworks, experiences and recognition, numbered like an old collection catalogue.",
-};
+  path: "/catalogue",
+});
 
 type Row = { id: string; title: Bi; note?: Bi; href: string };
 type Fig = { src: string; width: number; height: number; alt: string; tilt: number };

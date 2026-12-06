@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/content/seo";
 import Link from "next/link";
 import { Fleuron } from "@/components/Deco";
 import { GuillocheDial } from "@/components/Illustrations";
@@ -11,11 +12,12 @@ import { T } from "@/components/T";
 import { REPEATER_HREF, repeater } from "@/content/repeater";
 import { PAGE_SCENES } from "@/content/scenes";
 
-export const metadata: Metadata = {
-  title: "The minute repeater",
+export const metadata: Metadata = pageMeta({
+  title: "The Minute Repeater — Hear the Time",
   description: repeater.lede.en,
-  alternates: { canonical: REPEATER_HREF },
-};
+  path: REPEATER_HREF,
+  type: "article",
+});
 
 /* 三问: the time it is now, and one button that strikes it. */
 export default function MinuteRepeaterPage() {

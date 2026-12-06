@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/content/seo";
 import Image from "next/image";
 import Link from "next/link";
 import DecorWatch from "@/components/DecorWatch";
@@ -9,10 +10,11 @@ import { T } from "@/components/T";
 import type { Bi } from "@/content/types";
 import DreamEye from "@/components/DreamEye";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Colophon",
-  description: "How the EXU. personal archive is made: its typefaces, colours, pictures and rules.",
-};
+  description: "How the EXU. personal archive of Eric Xu is made: its typefaces, colours, pictures and rules.",
+  path: "/colophon",
+});
 
 const FACES: { name: string; cls: string; role: Bi; sample: string }[] = [
   { name: "Bodoni Moda", cls: "face-bodoni", role: { en: "Giant words, titles", zh: "巨型单词与标题" }, sample: "Time & Objects" },

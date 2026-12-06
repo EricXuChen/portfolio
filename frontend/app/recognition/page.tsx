@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/content/seo";
 import Link from "next/link";
 import { Fleuron, Stamp } from "@/components/Deco";
 import Scene from "@/components/Scene";
@@ -6,11 +7,11 @@ import { T } from "@/components/T";
 import { recognition } from "@/content/experiences";
 import { publicOnly } from "@/content/types";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Recognition",
-  description: "John Locke Global Essay Prize 2026 — Commendation, Theology.",
-  alternates: { canonical: "/recognition" },
-};
+  description: "Eric Xu — John Locke Global Essay Prize 2026, Commendation in Theology.",
+  path: "/recognition",
+});
 
 /* An award gets a certificate of its own, on the pale paper. */
 export default function RecognitionPage() {

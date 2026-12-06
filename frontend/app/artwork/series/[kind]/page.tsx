@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/content/seo";
 import { notFound } from "next/navigation";
 import PageMast from "@/components/PageMast";
 import StudioRooms from "@/components/StudioRooms";
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { kind } = await params;
   const s = SERIES[kind as ArtKind];
   if (!s) return {};
-  return { title: s.title.en, description: s.lede.en, alternates: { canonical: seriesHref(kind as ArtKind) } };
+  return pageMeta({ title: s.title.en, description: s.lede.en, path: seriesHref(kind as ArtKind) });
 }
 
 const LOOK: Record<ArtKind, { layout: "frame" | "vertical" | "overlap"; voice: "italic" | "bodoni" | "cond"; hang: "ledger" | "salon" | "strip" }> = {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/content/seo";
 import Image from "next/image";
 import Link from "next/link";
 import DecorWatch from "@/components/DecorWatch";
@@ -14,10 +15,11 @@ import Scene from "@/components/Scene";
 import { PROJECT_PAGES, projectHref } from "@/content/pages";
 import DreamRoom from "@/components/DreamRoom";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Ongoing Projects",
-  description: "Ideas still in development — systems, straps, a watch of Eric Xu's own design, and this archive itself.",
-};
+  description: "Ideas still in development by Eric Xu, a young watch collector and artist in Barcelona — systems, straps, a watch of his own design, and this archive itself.",
+  path: "/projects",
+});
 
 /* One line on each idea, taken from the case study's own record of the work. */
 const FRAGMENTS: Record<string, Bi> = {

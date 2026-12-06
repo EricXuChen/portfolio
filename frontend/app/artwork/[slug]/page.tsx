@@ -11,6 +11,8 @@ import type { Bi } from "@/content/types";
 import { publicOnly } from "@/content/types";
 import Scene from "@/components/Scene";
 import { PAGE_SCENES, PLATE_TEXTURES, type SceneUse } from "@/content/scenes";
+import { artworkLd, breadcrumbLd, graph, pageMeta } from "@/content/seo";
+import JsonLd from "@/components/JsonLd";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -33,14 +35,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = locate(slug);
   if (!found) return {};
   const a = found.work;
-  const description = (a.concept ?? a.note)?.en ?? `${a.title} — ${a.medium?.en ?? "artwork"} by Eric Xu.`;
+  const description = (a.concept ?? a.note ?? a.look)?.en ?? `${a.title} — ${a.medium?.en ?? "artwork"} by Eric Xu.`;
   const cover = a.images?.[0];
-  return {
-    title: a.title,
+  return pageMeta({
+    absoluteTitle: `${a.title} — Artwork by Eric Xu`,
     description,
-    alternates: { canonical: artHref(a.slug) },
-    openGraph: cover ? { images: [{ url: cover.src, width: cover.width, height: cover.height, alt: cover.alt }] } : undefined,
-  };
+    path: artHref(a.slug),
+    type: "article",
+    image: cover ? { url: cover.src, width: cover.width, height: cover.height, alt: cover.alt } : undefined,
+  });
 }
 
 export default async function PlatePage({ params }: Props) {
@@ -70,6 +73,15 @@ export default async function PlatePage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={graph(
+          artworkLd(a),
+          breadcrumbLd([
+            { name: "Artwork", path: "/artwork" },
+            { name: a.title, path: artHref(a.slug) },
+          ]),
+        )}
+      />
       <article className={`plate-page plate-hang-${hang}${wall ? " has-scene" : ""}${isDraft ? " is-draft" : ""}`}>
         {wall ? <Scene use={wall} eager /> : null}
         <GiantWord word={`PL. ${plate}`} outline className="plate-word" drift={-0.1} />

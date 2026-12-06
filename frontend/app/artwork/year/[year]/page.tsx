@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/content/seo";
 import { notFound } from "next/navigation";
 import PageMast from "@/components/PageMast";
 import StudioRooms from "@/components/StudioRooms";
@@ -17,7 +18,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { year } = await params;
-  return { title: `Artwork, ${year}`, description: `Every work by Eric Xu dated ${year}.`, alternates: { canonical: yearHref(year) } };
+  return pageMeta({ title: `Artwork, ${year}`, description: `Every work by Eric Xu dated ${year}.`, path: yearHref(year) });
 }
 
 const LAYOUTS = ["centered", "split", "classic"] as const;

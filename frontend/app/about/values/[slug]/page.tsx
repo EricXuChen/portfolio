@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/content/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Interlude from "@/components/Interlude";
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const i = VALUE_SLUGS.indexOf(slug as (typeof VALUE_SLUGS)[number]);
   if (i < 0) return {};
-  return { title: about.values[i].title.en, description: about.values[i].text.en, alternates: { canonical: valueHref(slug) } };
+  return pageMeta({ title: about.values[i].title.en, description: about.values[i].text.en, path: valueHref(slug) });
 }
 
 const ALIGN = ["left", "right", "center", "left"] as const;

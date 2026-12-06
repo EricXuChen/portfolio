@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/content/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import DreamRoom from "@/components/DreamRoom";
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { room } = await params;
   const r = find(room);
   if (!r) return {};
-  return { title: `${r.name.en} — the dream`, description: r.caption.en, alternates: { canonical: dreamHref(r.id) } };
+  return pageMeta({ title: `${r.name.en} — the dream`, description: r.caption.en, path: dreamHref(r.id) });
 }
 
 /* One room of the dream, whole: the room itself, a few lines, and three doors onwards. */

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { breadcrumbLd, graph, pageMeta, profilePageLd } from "@/content/seo";
+import JsonLd from "@/components/JsonLd";
 import Image from "next/image";
 import Link from "next/link";
 import DecorWatch from "@/components/DecorWatch";
@@ -14,10 +16,13 @@ import Interlude from "@/components/Interlude";
 import { INTERESTS, VALUE_SLUGS, interestHref, valueHref } from "@/content/pages";
 import DreamRoom from "@/components/DreamRoom";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "About Eric Xu — interests in mechanical watchmaking, business, art and design, and the values behind them.",
-};
+export const metadata: Metadata = pageMeta({
+  absoluteTitle: "About Eric Xu — Young Watch Collector & Artist, Barcelona",
+  description:
+    "About Eric Xu, a young watch collector and artist based in Barcelona — mechanical watchmaking, painting and drawing, business, the flute, history and debate, and the values behind them.",
+  path: "/about",
+  type: "profile",
+});
 
 export default function AboutPage() {
   const deskWork = publicOnly(artworks).find((a) => a.slug === "watch-and-strap-design");
@@ -25,6 +30,12 @@ export default function AboutPage() {
 
   return (
     <>
+      <JsonLd
+        data={graph(
+          profilePageLd("/about", "About Eric Xu — Young Watch Collector & Artist, Barcelona", "Eric Xu is a young watch collector and artist based in Barcelona."),
+          breadcrumbLd([{ name: "About", path: "/about" }]),
+        )}
+      />
       <PageMast
         word="EXU."
         scene={PAGE_SCENES.about.mast}

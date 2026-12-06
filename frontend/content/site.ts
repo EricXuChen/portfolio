@@ -10,8 +10,8 @@ export const site = {
   title: "EXU. — The Personal Archive",
   edition: { en: "Barcelona · 2026", zh: "巴塞罗那 · 2026" } as Bi,
   description:
-    "The personal archive of Eric Xu, Barcelona — a watch collection, a vintage watch business, life experiences and artwork.",
-  lastUpdated: "2026-11-22",
+    "Eric Xu is a young watch collector and artist in Barcelona. His personal archive: mechanical watches, vintage watch trading, paintings and drawings.",
+  lastUpdated: "2026-12-06",
   /* Filled in automatically by Vercel at build time; localhost when running on this Mac. */
   url: process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
@@ -118,8 +118,8 @@ export const about = {
   title: { en: "About Me", zh: "个人简介" } as Bi,
   intro: [
     {
-      en: "I am a student based in Barcelona, with a strong interest in mechanical watchmaking, business, art and design.",
-      zh: "我是一名生活在巴塞罗那的学生，对机械制表、商业、艺术和设计有浓厚的兴趣。",
+      en: "I am a young watch collector and artist — a student based in Barcelona, with a strong interest in mechanical watchmaking, business, art and design.",
+      zh: "我是一名年轻的腕表收藏者和艺术创作者——一名生活在巴塞罗那的学生，对机械制表、商业、艺术和设计有浓厚的兴趣。",
     },
     {
       en: "My interests extend beyond the objects themselves. I enjoy exploring the history, craftsmanship and ideas behind mechanical watches, while also building practical experience in the vintage watch market and small-scale business operations.",

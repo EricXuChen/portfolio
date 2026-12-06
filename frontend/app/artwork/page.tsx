@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { breadcrumbLd, collectionPageLd, graph, pageMeta } from "@/content/seo";
+import JsonLd from "@/components/JsonLd";
+import { artHref } from "@/content/artwork";
 import Link from "next/link";
 import Image from "next/image";
 import ArtImage from "@/components/ArtImage";
@@ -14,11 +17,12 @@ import { PAGE_SCENES } from "@/content/scenes";
 import StudioRooms from "@/components/StudioRooms";
 import DreamRoom from "@/components/DreamRoom";
 
-export const metadata: Metadata = {
-  title: "Artwork & Creativity",
+export const metadata: Metadata = pageMeta({
+  absoluteTitle: "Artwork — Paintings & Drawings by Eric Xu, Barcelona",
   description:
-    "Paintings, drawings and The Night and Time — artwork by Eric Xu with concept, process and reflection for each piece.",
-};
+    "Paintings, drawings and watercolours by Eric Xu, a young artist and watch collector in Barcelona — The Night and Time and more, with the concept, process and reflection behind each piece.",
+  path: "/artwork",
+});
 
 /* Turn an archive entry into what the gallery wall and viewer need. */
 function toItem(w: Artwork): GalleryItem {
@@ -52,6 +56,17 @@ export default function ArtworkPage() {
 
   return (
     <>
+      <JsonLd
+        data={graph(
+          collectionPageLd(
+            "/artwork",
+            "Artwork by Eric Xu — paintings and drawings",
+            "Paintings, drawings and watercolours by Eric Xu, a young artist and watch collector in Barcelona.",
+            works.map((a) => ({ name: a.title, path: artHref(a.slug), image: a.images?.[0]?.src })),
+          ),
+          breadcrumbLd([{ name: "Artwork", path: "/artwork" }]),
+        )}
+      />
       <PageMast
         word="Studio"
         scene={PAGE_SCENES.artwork.mast}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/content/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageMast from "@/components/PageMast";
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { letter } = await params;
   const L = LETTERS[letter as Letter];
   if (!L) return {};
-  return { title: `Catalogue · ${L.title.en}`, alternates: { canonical: letterHref(letter) } };
+  return pageMeta({ title: `Catalogue · ${L.title.en}`, description: `Catalogue of Eric Xu's personal archive — ${L.title.en}.`, path: letterHref(letter) });
 }
 
 const LAYOUTS = ["centered", "frame", "vertical", "split", "overlap"] as const;
