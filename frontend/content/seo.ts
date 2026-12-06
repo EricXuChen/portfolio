@@ -29,7 +29,7 @@ export const seo = {
    * Google Search Console "HTML tag" code — paste only the content="…" part here
    * (e.g. "AbCdEf123…") and publish; leave empty when not needed.
    */
-  googleVerification: "",
+  googleVerification: "mjXCYfstqoBfgf1MbceqgQ4lw10FipPPzRONLxz4HAU",
   /** Bing Webmaster Tools "meta tag" code, same idea. */
   bingVerification: "",
   /** IndexNow key: the file public/<key>.txt must contain exactly this text. */
